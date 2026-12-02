@@ -1,0 +1,78 @@
+{
+  "name": "nitro-motion",
+  "version": "0.1.0",
+  "description": "Declarative, physics-driven animations and MotionValues for NitroUI",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "nitro-ui",
+    "nitro",
+    "motion",
+    "animation",
+    "spring",
+    "physics",
+    "motion-value",
+    "animate-presence",
+    "react",
+    "ios",
+    "android"
+  ],
+  "author": "MazurDorian <mazur.dorian15@gmail.com> (https://github.com/DorianMazur)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DorianMazur/nitro-motion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DorianMazur/nitro-motion/issues"
+  },
+  "homepage": "https://github.com/DorianMazur/nitro-motion#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "nitro-ui-renderer": ">=0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "nitro-ui-renderer": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.0",
+    "nitro-ui-renderer": "0.2.0",
+    "react": "19.3.0",
+    "react-test-renderer": "19.3.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false
+}
